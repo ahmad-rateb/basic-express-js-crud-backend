@@ -1,0 +1,16 @@
+{
+  "name": "basic-express-js-crud-backend",
+  "version": "1.0.0",
+  "description": "Basic CRUD backend implementation in ExpressJS to store schema-less JSON objects in-memory",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": [],
+  "author": "Ahmad Rateb",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
