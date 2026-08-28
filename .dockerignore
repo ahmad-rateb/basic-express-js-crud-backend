@@ -1,0 +1,6 @@
+.git*
+.env
+*compose*.y*ml
+Dockerfile
+README.md
+node_modules/

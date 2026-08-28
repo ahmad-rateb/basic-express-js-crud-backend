@@ -1,0 +1,64 @@
+services:
+  expressjs:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_PORT: ${EXPRESSJS_CONTAINER_PORT:-3000}
+    restart: on-failure
+    environment:
+      DB_URI: /run/secrets/db_uri
+    ports:
+      - published: ${EXPRESSJS_HOST_PORT:-3000}
+        target: ${EXPRESSJS_CONTAINER_PORT:-3000}
+    networks:
+      - proxy
+      - backend
+    secrets:
+      - db_uri
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./src
+          target: /app
+
+  mongodb:
+    image: mongo:7.0
+    restart: on-failure
+    environment:
+      MONGO_INITDB_ROOT_USERNAME_FILE: /run/secrets/db_username
+      MONGO_INITDB_ROOT_PASSWORD_FILE: /run/secrets/db_password
+    networks:
+      - backend
+    volumes:
+      - mongo_db:/data/db
+      - mongo_configdb:/data/configdb
+    secrets:
+      - db_username
+      - db_password
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping').ok", "--quiet"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+networks:
+  proxy: {}
+  backend:
+    internal: true
+
+volumes:
+  mongo_db: {}
+  mongo_configdb: {}
+
+secrets:
+  db_username:
+    environment: DB_USERNAME
+  db_password:
+    environment: DB_PASSWORD
+  db_uri:
+    environment: DB_URI
