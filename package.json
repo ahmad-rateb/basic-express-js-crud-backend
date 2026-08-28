@@ -1,7 +1,7 @@
 {
-  "name": "basic-express-js-crud-backend",
-  "version": "1.0.0",
-  "description": "Basic CRUD backend implementation in ExpressJS to store schema-less JSON objects in-memory",
+  "name": "simple-crud-backend",
+  "version": "1.1.0",
+  "description": "A simple, schema-less CRUD backend implemented with ExpressJS and MongoDB",
   "main": "app.js",
   "scripts": {
     "start": "node app.js"
@@ -11,6 +11,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "mongoose": "^9.9.4"
   }
 }
