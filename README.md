@@ -7,6 +7,7 @@ The backend is composed of an ExpressJS HTTP server that saves and fetches the C
 ---
 
 ## Table of Contents
+- [Prerequisites](#prerequisites)
 - [Installation](#installation)
 - [About Containers Networking](#about-containers-networking)
 - [Starting the Backend](#starting-the-backend)
@@ -15,8 +16,14 @@ The backend is composed of an ExpressJS HTTP server that saves and fetches the C
   - [GET](#get)
   - [PUT](#put)
   - [DELETE](#delete)
+- [Tearing down the Backend](#tearing-down-the-backend)
 - [Database Volume Persistence](#database-volume-persistence)
 - [Tips for Development and/or Debugging](#tips-for-development-andor-debugging)
+
+## Prerequisites
+
+* Docker Engine v20.10+
+* Docker Compose plugin v2.22+
 
 ## Installation
 
@@ -71,6 +78,8 @@ networks:
 > The `proxy` network currently has no other services beside `expressjs`. It can be used with a Reverse Proxy server e.g. NGINX.
 
 ## Starting the Backend
+
+Make sure you're in the `simple-crud-backend` directory since Docker Compose looks for `compose.yaml`.
 
 Compose the Microservices
 
@@ -302,6 +311,42 @@ Re-confirm the empty DB
 ```
 $ curl http://localhost:3000/items
 []
+```
+
+## Tearing down the Backend
+
+Make sure you're in the `simple-crud-backend` directory since Docker Compose looks for `compose.yaml`.
+
+To temporarily stop the backend, run `docker compose stop`
+
+```
+$ docker compose stop
+[+] stop 2/2
+ ✔ Container simple-crud-backend-expressjs-1 Stopped
+ ✔ Container simple-crud-backend-mongodb-1   Stopped
+```
+
+To resume, run `docker compose start`
+
+```
+$ docker compose start
+[+] start 2/2
+ ✔ Container simple-crud-backend-mongodb-1   Healthy
+ ✔ Container simple-crud-backend-expressjs-1 Started
+```
+
+To tear down and do full cleanup in one shot, instead do
+
+```
+$ docker compose down --volumes --rmi local
+[+] down 7/7
+ ✔ Container simple-crud-backend-expressjs-1  Removed
+ ✔ Container simple-crud-backend-mongodb-1    Removed
+ ✔ Image simple-crud-backend-expressjs:latest Removed
+ ✔ Network simple-crud-backend_proxy          Removed
+ ✔ Network simple-crud-backend_backend        Removed
+ ✔ Volume simple-crud-backend_mongo_configdb  Removed
+ ✔ Volume simple-crud-backend_mongo_db        Removed
 ```
 
 ## Database Volume Persistence
